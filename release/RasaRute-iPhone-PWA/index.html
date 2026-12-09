@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#214e3e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RasaRute">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <title>RasaRute · Ardiyanti GIS</title>
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="auth" class="auth-wrap">
+    <div class="auth-art"><div class="brand"><span class="brand-icon">r</span> rasarute</div><div class="auth-title"><span class="eyebrow">RASA BANDUNG, DEKAT DI KAMU</span><h1>Temukan rasa<br>di sekitar <em>kamu.</em></h1><p>Jelajahi tempat makan terdekat dan nikmati pesanan yang datang dari lingkunganmu.</p><div class="art-orbit"><i>🍜</i><i>🥗</i><i>🍛</i><b>📍</b></div></div><small class="art-foot">Peta rasa lokal · Bandung</small></div>
+    <section class="auth-card"><div class="mobile-brand brand"><span class="brand-icon">r</span> rasarute</div><div class="auth-heading"><span class="eyebrow">SELAMAT DATANG</span><h2>Masuk ke RasaRute</h2><p>Pesan makanan enak di sekitar kampusmu.</p></div>
+      <div class="auth-tabs"><button class="auth-tab active" data-auth="login">Masuk</button><button class="auth-tab" data-auth="register">Daftar akun</button></div>
+      <form id="authForm"><label id="nameLabel" hidden>Nama lengkap<input id="nameField" autocomplete="name" placeholder="Nama kamu"></label><label>Email<input id="emailField" type="email" autocomplete="email" placeholder="nama@email.com" required></label><label>Kata sandi<input id="passwordField" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" minlength="6" required></label><label id="roleLabel" hidden>Daftar sebagai<select id="roleField"><option value="customer">Pelanggan</option><option value="courier">Kurir</option></select></label><label id="courierCodeLabel" hidden>Kode undangan kurir<input id="courierCodeField" type="password" autocomplete="off" placeholder="Kode dari pengelola server"></label><div id="authError" class="error" hidden></div><button class="button primary wide" type="submit" id="authSubmit">Masuk <span>→</span></button></form><p id="authPrivacy" class="auth-privacy">Memeriksa koneksi data...</p>
+    </section>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <header class="topbar"><a class="brand" href="#home" data-view="home"><span class="brand-icon">r</span> rasarute</a><div class="top-location"><span class="loc-dot"></span><div><small>LOKASI KAMU</small><button id="locationButton">Sekitar kampus ITB <span>⌄</span></button></div></div><div class="top-actions"><button class="icon-button" id="topCart" aria-label="Keranjang">♧<i id="cartBadge" hidden>0</i></button><button class="profile-chip" id="profileButton" aria-label="Buka menu akun" aria-haspopup="dialog" aria-controls="accountSheet" aria-expanded="false"><span class="avatar">A</span><span id="userName">Akun</span><b aria-hidden="true">⌄</b></button></div></header>
+    <div class="layout"><aside class="side-nav"><div class="nav-label">JELAJAHI</div><button class="nav-item active" data-view="home"><span>⌂</span>Beranda</button><button class="nav-item" data-view="map"><span>⌖</span>Peta GIS</button><button class="nav-item" data-view="restaurants"><span>◫</span>Restoran</button><div class="nav-label nav-gap">PESANAN</div><button class="nav-item" data-view="cart"><span>♧</span>Keranjang <i id="navCartCount" hidden>0</i></button><button class="nav-item" data-view="tracking"><span>⌁</span>Pesanan saya</button><div class="side-bottom"><div class="campus-card"><span>📍</span><div><b>Area layanan</b><small>Bandung Utara</small></div></div><button class="nav-item logout" id="logoutButton"><span>↪</span>Keluar</button></div></aside>
+      <section class="content" id="content">
+        <section class="view" id="homeView"><div class="welcome"><div><span class="eyebrow">SENANG KAMU DI SINI</span><h1>Mau makan apa,<br><em id="welcomeName">hari ini?</em></h1><p>Temukan pilihan enak, dekat, dan pas buat kamu.</p></div><div class="welcome-emoji">🥡<span>✦</span></div></div>
+          <div class="search-box"><span>⌕</span><input id="searchInput" placeholder="Cari makanan atau restoran..." autocomplete="off"><kbd>⌘ K</kbd></div>
+          <div class="category-row" id="categoryRow"></div>
+          <div class="section-head"><div><span class="eyebrow">PILIHAN DI SEKITARMU</span><h2>Restoran terdekat</h2></div><button class="text-button" data-view="restaurants">Lihat semua <span>→</span></button></div>
+          <div id="nearbyRestaurants" class="restaurant-grid"></div>
+          <div class="section-head food-head"><div><span class="eyebrow">MENU PILIHAN BANDUNG</span><h2>Favorit untuk dicoba.</h2></div><span class="soft-label">Menu lokal & pilihan</span></div><div id="popularFoods" class="food-grid"></div>
+        </section>
+
+        <section class="view" id="mapView" hidden><div class="page-head"><div><span class="eyebrow">JELAJAH SPASIAL</span><h1>Peta makanan <em>Bandung.</em></h1><p>Lihat posisi kamu dan sebaran tempat makan di sekitarmu.</p></div><button class="button outline" id="locateMap">⌖ Gunakan GPS</button></div><div class="map-card"><div id="mainMap" class="map"></div><div class="map-legend"><span><i class="legend-user"></i> Lokasi kamu</span><span><i class="legend-restaurant"></i> Restoran</span><span id="mapDistanceHint">Pilih restoran untuk melihat jarak</span></div></div><div class="section-head"><div><span class="eyebrow">PILIH TEMPAT</span><h2>Restoran di peta</h2></div><button class="text-button" data-view="restaurants">Daftar restoran →</button></div><div id="mapRestaurantList" class="compact-list"></div></section>
+
+        <section class="view" id="restaurantsView" hidden><div class="page-head"><div><span class="eyebrow">10 TEMPAT MAKAN</span><h1>Jelajahi <em>restoran.</em></h1><p>Urutkan pilihan berdasarkan jarak dari lokasimu.</p></div><button class="button outline" id="sortNearest">⌖ Terdekat</button></div><div class="filter-row" id="restaurantFilters"></div><div id="allRestaurants" class="restaurant-grid"></div></section>
+
+        <section class="view" id="detailView" hidden><button class="back-button" data-view="restaurants">← Kembali ke restoran</button><div id="restaurantDetail"></div></section>
+
+        <section class="view" id="cartView" hidden><div class="page-head"><div><span class="eyebrow">TINGGAL SELANGKAH</span><h1>Keranjang <em>kamu.</em></h1><p>Periksa pesanan sebelum dikirim ke tujuan.</p></div></div><div class="cart-layout"><div class="surface"><div class="surface-head"><h2>Daftar pesanan</h2><button class="text-button" id="clearCart">Kosongkan</button></div><div id="cartItems"></div></div><aside class="surface order-summary"><h2>Ringkasan</h2><label class="address-label">ALAMAT PENGANTARAN</label><textarea id="addressInput" rows="3" placeholder="Nama jalan, nomor rumah, kecamatan"></textarea><button class="button outline wide" id="useGpsAddress">⌖ Isi koordinat dari GPS</button><div class="summary-line"><span>Subtotal</span><b id="subtotal">Rp0</b></div><div class="summary-line"><span>Ongkir perkiraan</span><b id="deliveryFee">Rp0</b></div><div class="summary-line total"><span>Total</span><b id="grandTotal">Rp0</b></div><button class="button primary wide" id="placeOrder">Buat pesanan <span>→</span></button><small class="muted-note">Pembayaran dilakukan saat pesanan diterima.</small></aside></div></section>
+
+        <section class="view" id="trackingView" hidden><div class="page-head"><div><span class="eyebrow">PESANAN & PENGANTARAN</span><h1>Perjalanan <em>pesananmu.</em></h1><p>Lihat status terbaru dan posisi pengantar di peta.</p></div></div><div id="ordersList" class="orders-list"></div><div id="trackPanel" class="track-panel" hidden><div class="track-map-wrap"><div id="trackMap" class="map track-map"></div></div><div id="trackInfo" class="track-info"></div></div></section>
+      </section>
+    </div>
+    <nav class="mobile-nav" aria-label="Navigasi utama"><button data-view="home" class="active"><span>⌂</span>Beranda</button><button data-view="restaurants"><span>◫</span>Restoran</button><button data-view="map"><span>⌖</span>Peta</button><button data-view="cart"><span>♧</span>Keranjang</button><button data-view="tracking"><span>⌁</span>Pesanan</button></nav>
+    <div id="accountSheet" class="account-backdrop" hidden>
+      <section class="account-sheet" role="dialog" aria-modal="true" aria-labelledby="accountTitle" tabindex="-1">
+        <div class="account-sheet-head"><div><span class="eyebrow">AKUN RASARUTE</span><h2 id="accountTitle">Akun kamu</h2></div><button class="account-close" id="accountClose" aria-label="Tutup menu akun">&times;</button></div>
+        <div class="account-identity"><span id="accountAvatar" class="account-avatar">A</span><div><b id="accountName">Akun</b><small id="accountEmail"></small></div></div>
+        <div class="account-badges"><span id="accountRole" class="account-role">Pelanggan</span><span id="accountStorage" class="account-storage">Memeriksa penyimpanan...</span></div>
+        <div class="account-shortcuts"><button class="button outline" data-view="restaurants">Jelajahi restoran</button><button class="button outline" data-view="tracking">Pesanan saya</button></div>
+        <button class="button account-logout" id="logoutButtonMobile">Keluar dari akun</button>
+      </section>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+  <script src="./vendor/leaflet/leaflet.js"></script><script src="./preview-bridge.js"></script><script src="./online-config.js"></script><script src="./online-bridge.js"></script><script src="./app.js"></script>
+  <script>if('serviceWorker' in navigator && location.protocol !== 'file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}</script>
+</body></html>

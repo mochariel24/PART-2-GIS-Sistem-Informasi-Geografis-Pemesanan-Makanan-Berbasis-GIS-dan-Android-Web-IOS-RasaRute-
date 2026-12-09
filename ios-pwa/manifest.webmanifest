@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "RasaRute — Ardiyanti GIS",
+  "short_name": "RasaRute",
+  "description": "Pemesanan makanan dan peta GIS Bandung Utara.",
+  "lang": "id-ID",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbfbf8",
+  "theme_color": "#214e3e",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
