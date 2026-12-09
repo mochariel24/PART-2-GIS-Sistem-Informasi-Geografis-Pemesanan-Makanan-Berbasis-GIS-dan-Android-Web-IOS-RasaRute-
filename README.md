@@ -1,4 +1,4 @@
-# GIS Ardiyanti — RasaRute
+# GIS — RasaRute
 
 Aplikasi pemesanan makanan berbasis GIS untuk wilayah Bandung Utara. Project dibuat mengikuti spesifikasi pada `Tugas GIS berbasis Android (1).docx`; tersedia untuk Android, web, dan iPhone melalui Safari.
 
@@ -6,7 +6,7 @@ Aplikasi pemesanan makanan berbasis GIS untuk wilayah Bandung Utara. Project dib
 
 1. Install Android Studio versi terbaru yang mendukung Android Gradle Plugin 8.7 dan JDK 17. Di Android Studio buka **File > Settings > Build, Execution, Deployment > Build Tools > Gradle**, lalu pilih Gradle JDK 17. Unduh JDK 17 dari pengaturan Android Studio bila belum tersedia.
 2. Install **Android SDK Platform 35** dan Android SDK Build Tools dari **Tools > SDK Manager**.
-3. Buka folder `GIS ARDIYANTI - Pemesanan Makanan Berbasis GIS dan Android` melalui Android Studio.
+3. Buka folder `GIS  - Pemesanan Makanan Berbasis GIS dan Android` melalui Android Studio.
 4. Tunggu Gradle Sync. Gradle Wrapper mengunduh Gradle 8.9 saat pertama dipakai, sehingga perlu internet.
 5. Pilih emulator Android atau hubungkan ponsel dengan USB debugging aktif.
 6. Tekan **Run**. Beri izin lokasi ketika aplikasi meminta GPS.
